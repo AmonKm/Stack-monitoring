@@ -130,7 +130,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi" }
       },
-      "title": "CPU timeline — toutes VMs",
+      "title": "CPU timeline - toutes VMs",
       "type": "timeseries",
       "targets": [{
         "datasource": { "type": "prometheus", "uid": "${prometheus_uid}" },
@@ -156,7 +156,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi" }
       },
-      "title": "RAM timeline — toutes VMs",
+      "title": "RAM timeline - toutes VMs",
       "type": "timeseries",
       "targets": [{
         "datasource": { "type": "prometheus", "uid": "${prometheus_uid}" },
@@ -180,7 +180,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi" }
       },
-      "title": "Réseau IN — toutes VMs",
+      "title": "Réseau IN - toutes VMs",
       "type": "timeseries",
       "targets": [{
         "datasource": { "type": "prometheus", "uid": "${prometheus_uid}" },
@@ -204,7 +204,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi" }
       },
-      "title": "Réseau OUT — toutes VMs",
+      "title": "Réseau OUT - toutes VMs",
       "type": "timeseries",
       "targets": [{
         "datasource": { "type": "prometheus", "uid": "${prometheus_uid}" },
@@ -241,7 +241,7 @@
         "showHeader": true,
         "sortBy": [{ "desc": false, "displayName": "Value" }]
       },
-      "title": "⏱️ Uptime des VMs",
+      "title": "Uptime des VMs",
       "type": "table",
       "targets": [{
         "datasource": { "type": "prometheus", "uid": "${prometheus_uid}" },
@@ -304,7 +304,7 @@
   "time": { "from": "now-6h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Système — Infrastructure",
+  "title": "Système - Infra",
   "uid": "systeme-infra-v1",
   "version": 1
 }

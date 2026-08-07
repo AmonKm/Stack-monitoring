@@ -153,7 +153,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi", "sort": "none" }
       },
-      "title": "Timeline — trafic firewall",
+      "title": "Timeline - trafic firewall",
       "type": "timeseries",
       "targets": [
         {
@@ -373,7 +373,7 @@
   "time": { "from": "now-24h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "pfsense — Firewall Security",
+  "title": "pfsense  Firewall",
   "uid": "pfsense-firewall-v2",
   "version": 1
 }

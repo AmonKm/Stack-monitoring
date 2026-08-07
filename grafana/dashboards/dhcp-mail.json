@@ -128,7 +128,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi" }
       },
-      "title": "Timeline DHCP — activité réseau",
+      "title": "Timeline DHCP + activité réseau",
       "type": "timeseries",
       "targets": [
         {
@@ -291,7 +291,7 @@
   "time": { "from": "now-24h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "DHCP & Mail — Network Services",
+  "title": "DHCP + Mail - Services Réseaux",
   "uid": "dhcp-mail-v1",
   "version": 1
 }

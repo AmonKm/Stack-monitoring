@@ -132,7 +132,7 @@
         "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi" }
       },
-      "title": "Timeline — ports suspects vs trafic total",
+      "title": "Timeline -> ports suspects vs trafic total",
       "type": "timeseries",
       "targets": [
         {
@@ -335,7 +335,7 @@
   "time": { "from": "now-24h", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Cybersécurité — Détection & Analyse",
+  "title": "Cyber | Détection & Analyse",
   "uid": "cyber-security-v1",
   "version": 1
 }
