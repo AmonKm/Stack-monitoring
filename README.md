@@ -7,7 +7,8 @@
 # Stack Monitoring
 
 Stack de supervision Prometheus + Loki + Grafana déployable sur n'importe quelle infrastructure Linux.
-Un git clone + 3 commandes suffisent pour avoir un monitoring complet opérationnel.
+Un git clone + 3 commandes suffisent pour avoir un monitoring complet opérationnel. 
+## Refonte en cours pour une meilleure lisibilité et un déploiement optimal
 
 ## Architecture
 
