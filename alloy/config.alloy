@@ -36,7 +36,7 @@ loki.process "pfsense_firewall" {
 loki.source.file "pfsense_firewall" {
 	targets = [{
 		__address__ = "localhost",
-		__path__    = "/var/log/syslog-remote/pfSense.home.arpa/filterlog.log",
+		__path__    = "/var/log/syslog-remote/" + sys.env("PFSENSE_HOSTNAME") + "/filterlog.log",
 		host        = "pfsense",
 		job         = "pfsense",
 		type        = "firewall",
@@ -52,8 +52,8 @@ loki.source.file "pfsense_firewall" {
 loki.source.file "pfsense_system" {
 	targets = [{
 		__address__      = "localhost",
-		__path__         = "/var/log/syslog-remote/pfSense.home.arpa/*.log",
-		__path_exclude__ = "/var/log/syslog-remote/pfSense.home.arpa/filterlog.log",
+		__path__         = "/var/log/syslog-remote/" + sys.env("PFSENSE_HOSTNAME") + "/*.log",
+		__path_exclude__ = "/var/log/syslog-remote/" + sys.env("PFSENSE_HOSTNAME") + "/filterlog.log",
 		host             = "pfsense",
 		job              = "pfsense",
 		type             = "system",
