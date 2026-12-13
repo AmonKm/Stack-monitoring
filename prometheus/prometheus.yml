@@ -10,7 +10,7 @@ scrape_configs:
   # ── VM Monitoring (cette machine) ────────────────────────
   - job_name: "monitoring"
     static_configs:
-      - targets: ["10.0.0.13:9100"]   # node_exporter de la VM monitoring elle-même
+      - targets: ["host.docker.internal:9100"]   # node_exporter de la VM monitoring elle-même
         labels:
           role: "monitoring"          # Label métier pour filtrer dans Grafana
           env: "si-principal"         # Label d'environnement (cohérent avec les autres VMs)
