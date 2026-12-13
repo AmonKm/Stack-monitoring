@@ -1,133 +1,264 @@
 {
-  "annotations": { "list": [] },
+  "annotations": {
+    "list": []
+  },
   "editable": true,
   "graphTooltip": 1,
   "id": null,
   "links": [],
   "panels": [
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "fixed", "fixedColor": "red" },
-          "thresholds": { "mode": "absolute", "steps": [{ "color": "red", "value": null }] },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          },
           "unit": "short"
         }
       },
-      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 0,
+        "y": 0
+      },
       "id": 1,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
-        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
         "textMode": "auto"
       },
       "title": "Bloqués (24h)",
       "type": "stat",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\", action=\"block\"}[24h]))",
-        "legendFormat": "blocked",
-        "refId": "A"
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\", action=\"block\"}[24h]))",
+          "legendFormat": "blocked",
+          "refId": "A"
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "fixed", "fixedColor": "green" },
-          "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
           "unit": "short"
         }
       },
-      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 6,
+        "y": 0
+      },
       "id": 2,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
-        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
         "textMode": "auto"
       },
       "title": "Autorisés (24h)",
       "type": "stat",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\", action=\"pass\"}[24h]))",
-        "legendFormat": "passed",
-        "refId": "A"
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\", action=\"pass\"}[24h]))",
+          "legendFormat": "passed",
+          "refId": "A"
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "fixed", "fixedColor": "blue" },
-          "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
           "unit": "short"
         }
       },
-      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 12,
+        "y": 0
+      },
       "id": 3,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
         "justifyMode": "center",
         "orientation": "auto",
-        "reduceOptions": { "calcs": ["sum"], "fields": "", "values": false },
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
         "textMode": "auto"
       },
       "title": "Total (24h)",
       "type": "stat",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\"}[24h]))",
-        "legendFormat": "total",
-        "refId": "A"
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\"}[24h]))",
+          "legendFormat": "total",
+          "refId": "A"
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "orange", "value": 100 },
-              { "color": "red", "value": 500 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 100
+              },
+              {
+                "color": "red",
+                "value": 500
+              }
             ]
           },
-          "custom": { "displayMode": "lcd-gauge", "align": "auto" },
+          "custom": {
+            "displayMode": "lcd-gauge",
+            "align": "auto"
+          },
           "unit": "short"
         }
       },
-      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "gridPos": {
+        "h": 4,
+        "w": 6,
+        "x": 18,
+        "y": 0
+      },
       "id": 11,
       "options": {
-        "footer": { "show": false },
+        "footer": {
+          "show": false
+        },
         "showHeader": true,
-        "sortBy": [{ "desc": true, "displayName": "Value" }]
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Value"
+          }
+        ]
       },
       "title": "Top 5 IP destination",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "topk(5, sum by (dst_ip) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h])))",
-        "legendFormat": "{{dst_ip}}",
-        "refId": "A",
-        "instant": true
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "topk(5, sum by (dst_ip) (count_over_time({job=\"pfsense\", type=\"firewall\"} | regexp `,(?P<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+),(?P<dst_ip>\\d+\\.\\d+\\.\\d+\\.\\d+),(?P<src_port>\\d+),(?P<dst_port>\\d+)` | dst_ip != \"\" [24h])))",
+          "legendFormat": "{{dst_ip}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "palette-classic" },
+          "color": {
+            "mode": "palette-classic"
+          },
           "custom": {
             "lineWidth": 2,
             "fillOpacity": 15,
@@ -138,32 +269,72 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "blocked" },
-            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } }]
+            "matcher": {
+              "id": "byName",
+              "options": "blocked"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
           },
           {
-            "matcher": { "id": "byName", "options": "passed" },
-            "properties": [{ "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } }]
+            "matcher": {
+              "id": "byName",
+              "options": "passed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
           }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 4 },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      },
       "id": 4,
       "options": {
-        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
       },
       "title": "Timeline - trafic firewall",
       "type": "timeseries",
       "targets": [
         {
-          "datasource": { "type": "loki", "uid": "${loki_uid}" },
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
           "expr": "sum(rate({job=\"pfsense\", type=\"firewall\", action=\"block\"}[$__interval]))",
           "legendFormat": "blocked",
           "refId": "A"
         },
         {
-          "datasource": { "type": "loki", "uid": "${loki_uid}" },
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
           "expr": "sum(rate({job=\"pfsense\", type=\"firewall\", action=\"pass\"}[$__interval]))",
           "legendFormat": "passed",
           "refId": "B"
@@ -171,28 +342,57 @@
       ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
-      "fieldConfig": {
-        "defaults": { "color": { "mode": "palette-classic" }, "unit": "short" }
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 12 },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 12
+      },
       "id": 5,
       "options": {
-        "legend": { "displayMode": "table", "placement": "bottom", "showLegend": true, "values": ["percent", "value"] },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": [
+            "percent",
+            "value"
+          ]
+        },
         "pieType": "donut",
-        "tooltip": { "mode": "single" }
+        "tooltip": {
+          "mode": "single"
+        }
       },
       "title": "Block vs Pass",
       "type": "piechart",
       "targets": [
         {
-          "datasource": { "type": "loki", "uid": "${loki_uid}" },
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
           "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\", action=\"block\"}[24h]))",
           "legendFormat": "blocked",
           "refId": "A"
         },
         {
-          "datasource": { "type": "loki", "uid": "${loki_uid}" },
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
           "expr": "sum(count_over_time({job=\"pfsense\", type=\"firewall\", action=\"pass\"}[24h]))",
           "legendFormat": "passed",
           "refId": "B"
@@ -200,58 +400,128 @@
       ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
-      "fieldConfig": {
-        "defaults": { "color": { "mode": "palette-classic" }, "unit": "short" }
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 12 },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 12
+      },
       "id": 6,
       "options": {
-        "legend": { "displayMode": "table", "placement": "bottom", "showLegend": true, "values": ["percent", "value"] },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": [
+            "percent",
+            "value"
+          ]
+        },
         "pieType": "donut",
-        "tooltip": { "mode": "single" }
+        "tooltip": {
+          "mode": "single"
+        }
       },
       "title": "Trafic par interface",
       "type": "piechart",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "sum by (interface) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h]))",
-        "legendFormat": "{{interface}}",
-        "refId": "A"
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "sum by (interface) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h]))",
+          "legendFormat": "{{interface}}",
+          "refId": "A"
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
-      "fieldConfig": {
-        "defaults": { "color": { "mode": "palette-classic" }, "unit": "short" }
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
       },
-      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 12 },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        }
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 12
+      },
       "id": 7,
       "options": {
-        "legend": { "displayMode": "table", "placement": "bottom", "showLegend": true, "values": ["percent", "value"] },
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": [
+            "percent",
+            "value"
+          ]
+        },
         "pieType": "donut",
-        "tooltip": { "mode": "single" }
+        "tooltip": {
+          "mode": "single"
+        }
       },
       "title": "Direction du trafic",
       "type": "piechart",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "sum by (direction) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h]))",
-        "legendFormat": "{{direction}}",
-        "refId": "A"
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "sum by (direction) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h]))",
+          "legendFormat": "{{direction}}",
+          "refId": "A"
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "orange", "value": 50 },
-              { "color": "red", "value": 200 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 200
+              }
             ]
           },
           "custom": {
@@ -262,43 +532,90 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "src_ip" },
-            "properties": [{ "id": "custom.width", "value": 160 }]
+            "matcher": {
+              "id": "byName",
+              "options": "src_ip"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 160
+              }
+            ]
           },
           {
-            "matcher": { "id": "byName", "options": "Value" },
-            "properties": [{ "id": "custom.width", "value": 200 }]
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
           }
         ]
       },
-      "gridPos": { "h": 10, "w": 12, "x": 0, "y": 20 },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 20
+      },
       "id": 8,
       "options": {
-        "footer": { "show": false },
+        "footer": {
+          "show": false
+        },
         "showHeader": true,
-        "sortBy": [{ "desc": true, "displayName": "Value" }]
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Value"
+          }
+        ]
       },
       "title": "Top 10 IP sources",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "topk(10, sum by (src_ip) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h])))",
-        "legendFormat": "{{src_ip}}",
-        "refId": "A",
-        "instant": true
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "topk(10, sum by (src_ip) (count_over_time({job=\"pfsense\", type=\"firewall\"} | regexp `,(?P<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+),(?P<dst_ip>\\d+\\.\\d+\\.\\d+\\.\\d+),(?P<src_port>\\d+),(?P<dst_port>\\d+)` | src_ip != \"\" [24h])))",
+          "legendFormat": "{{src_ip}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
-              { "color": "green", "value": null },
-              { "color": "orange", "value": 50 },
-              { "color": "red", "value": 200 }
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 200
+              }
             ]
           },
           "custom": {
@@ -309,35 +626,76 @@
         },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "dst_port" },
-            "properties": [{ "id": "custom.width", "value": 120 }]
+            "matcher": {
+              "id": "byName",
+              "options": "dst_port"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
           },
           {
-            "matcher": { "id": "byName", "options": "Value" },
-            "properties": [{ "id": "custom.width", "value": 200 }]
+            "matcher": {
+              "id": "byName",
+              "options": "Value"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 200
+              }
+            ]
           }
         ]
       },
-      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 20 },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 20
+      },
       "id": 9,
       "options": {
-        "footer": { "show": false },
+        "footer": {
+          "show": false
+        },
         "showHeader": true,
-        "sortBy": [{ "desc": true, "displayName": "Value" }]
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Value"
+          }
+        ]
       },
       "title": "Top 10 ports destination",
       "type": "table",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "topk(10, sum by (dst_port) (count_over_time({job=\"pfsense\", type=\"firewall\"}[24h])))",
-        "legendFormat": "{{dst_port}}",
-        "refId": "A",
-        "instant": true
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "topk(10, sum by (dst_port) (count_over_time({job=\"pfsense\", type=\"firewall\"} | regexp `,(?P<src_ip>\\d+\\.\\d+\\.\\d+\\.\\d+),(?P<dst_ip>\\d+\\.\\d+\\.\\d+\\.\\d+),(?P<src_port>\\d+),(?P<dst_port>\\d+)` | dst_port != \"\" [24h])))",
+          "legendFormat": "{{dst_port}}",
+          "refId": "A",
+          "instant": true
+        }
+      ]
     },
     {
-      "datasource": { "type": "loki", "uid": "${loki_uid}" },
-      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 30 },
+      "datasource": {
+        "type": "loki",
+        "uid": "${loki_uid}"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 30
+      },
       "id": 10,
       "options": {
         "dedupStrategy": "none",
@@ -351,26 +709,41 @@
       },
       "title": "Logs firewall en temps réel",
       "type": "logs",
-      "targets": [{
-        "datasource": { "type": "loki", "uid": "${loki_uid}" },
-        "expr": "{job=\"pfsense\", type=\"firewall\"}",
-        "refId": "A"
-      }]
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "${loki_uid}"
+          },
+          "expr": "{job=\"pfsense\", type=\"firewall\"}",
+          "refId": "A"
+        }
+      ]
     }
   ],
   "refresh": "30s",
   "schemaVersion": 38,
-  "tags": ["pfsense", "firewall", "security", "cyber"],
+  "tags": [
+    "pfsense",
+    "firewall",
+    "security",
+    "cyber"
+  ],
   "templating": {
-    "list": [{
-      "current": {},
-      "hide": 2,
-      "name": "loki_uid",
-      "query": "loki",
-      "type": "datasource"
-    }]
+    "list": [
+      {
+        "current": {},
+        "hide": 2,
+        "name": "loki_uid",
+        "query": "loki",
+        "type": "datasource"
+      }
+    ]
   },
-  "time": { "from": "now-24h", "to": "now" },
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
   "timepicker": {},
   "timezone": "browser",
   "title": "pfsense  Firewall",
