@@ -1,0 +1,162 @@
+discovery.relabel "journald" {
+	targets = []
+
+	rule {
+		source_labels = ["__journal__systemd_unit"]
+		target_label  = "unit"
+	}
+}
+
+loki.source.journal "journald" {
+	max_age       = "12h0m0s"
+	relabel_rules = discovery.relabel.journald.rules
+	forward_to    = [loki.write.default.receiver]
+	labels        = {
+		host = "monitoring",
+		job  = "journald",
+	}
+}
+
+loki.process "pfsense_firewall" {
+	forward_to = [loki.write.default.receiver]
+
+	stage.regex {
+		expression = "(?P<rule>\\d+),[^,]*,[^,]*,[^,]*,(?P<interface>\\w+),(?P<reason>\\w+),(?P<action>block|pass),(?P<direction>in|out),(?P<ip_ver>\\d+)(?:,[^,]*){9},(?P<src_ip>[\\d.]+),(?P<dst_ip>[\\d.]+),(?P<src_port>\\d+),(?P<dst_port>\\d+)"
+	}
+
+	stage.labels {
+		values = {
+			action    = null,
+			direction = null,
+			interface = null,
+		}
+	}
+}
+
+loki.source.file "pfsense_firewall" {
+	targets = [{
+		__address__ = "localhost",
+		__path__    = "/var/log/syslog-remote/" + sys.env("PFSENSE_HOSTNAME") + "/filterlog.log",
+		host        = "pfsense",
+		job         = "pfsense",
+		type        = "firewall",
+	}]
+	forward_to = [loki.process.pfsense_firewall.receiver]
+
+	file_match {
+		enabled = true
+	}
+	legacy_positions_file = "/tmp/positions.yaml"
+}
+
+loki.source.file "pfsense_system" {
+	targets = [{
+		__address__      = "localhost",
+		__path__         = "/var/log/syslog-remote/" + sys.env("PFSENSE_HOSTNAME") + "/*.log",
+		__path_exclude__ = "/var/log/syslog-remote/" + sys.env("PFSENSE_HOSTNAME") + "/filterlog.log",
+		host             = "pfsense",
+		job              = "pfsense",
+		type             = "system",
+	}]
+	forward_to = [loki.write.default.receiver]
+
+	file_match {
+		enabled = true
+	}
+	legacy_positions_file = "/tmp/positions.yaml"
+}
+
+loki.source.file "mail" {
+	targets = [{
+		__address__ = "localhost",
+		__path__    = "/var/log/syslog-remote/mail-01/*.log",
+		host        = "mail-01",
+		job         = "mail",
+	}]
+	forward_to = [loki.write.default.receiver]
+
+	file_match {
+		enabled = true
+	}
+	legacy_positions_file = "/tmp/positions.yaml"
+}
+
+loki.process "dhcp" {
+	forward_to = [loki.write.default.receiver]
+
+	stage.regex {
+		expression = "(?P<type>DHCPREQUEST|DHCPACK|DHCPOFFER|DHCPDISCOVER|DHCPNAK|DHCPRELEASE) (?:for|on) (?P<ip>[\\d.]+) (?:from|to) (?P<mac>[0-9a-f:]+)(?: \\((?P<hostname>[^)]+)\\))?"
+	}
+
+	stage.labels {
+		values = {
+			type = null,
+		}
+	}
+}
+
+loki.source.file "dhcp" {
+	targets = [{
+		__address__ = "localhost",
+		__path__    = "/var/log/syslog-remote/dhcp-01/*.log",
+		host        = "dhcp-01",
+		job         = "dhcp",
+	}]
+	forward_to = [loki.process.dhcp.receiver]
+
+	file_match {
+		enabled = true
+	}
+	legacy_positions_file = "/tmp/positions.yaml"
+}
+
+loki.source.file "web" {
+	targets = [{
+		__address__ = "localhost",
+		__path__    = "/var/log/syslog-remote/web-01/*.log",
+		host        = "web-01",
+		job         = "web",
+	}]
+	forward_to = [loki.write.default.receiver]
+
+	file_match {
+		enabled = true
+	}
+	legacy_positions_file = "/tmp/positions.yaml"
+}
+
+loki.process "dns" {
+	forward_to = [loki.write.default.receiver]
+
+	stage.regex {
+		expression = "resolving '(?P<domain>[^/]+)/(?P<record_type>[^/]+)"
+	}
+
+	stage.labels {
+		values = {
+			record_type = null,
+		}
+	}
+}
+
+loki.source.file "dns" {
+	targets = [{
+		__address__ = "localhost",
+		__path__    = "/var/log/syslog-remote/dns-01/*.log",
+		host        = "dns-01",
+		job         = "dns",
+	}]
+	forward_to = [loki.process.dns.receiver]
+
+	file_match {
+		enabled = true
+	}
+	legacy_positions_file = "/tmp/positions.yaml"
+}
+
+loki.write "default" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+	external_labels = {}
+}

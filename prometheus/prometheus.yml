@@ -10,7 +10,7 @@ scrape_configs:
   # ── VM Monitoring (cette machine) ────────────────────────
   - job_name: "monitoring"
     static_configs:
-      - targets: ["10.0.0.13:9100"]   # node_exporter de la VM monitoring elle-même
+      - targets: ["host.docker.internal:9100"]   # node_exporter de la VM monitoring elle-même
         labels:
           role: "monitoring"          # Label métier pour filtrer dans Grafana
           env: "si-principal"         # Label d'environnement (cohérent avec les autres VMs)
@@ -21,3 +21,10 @@ scrape_configs:
       - files:
           - /etc/prometheus/targets/*.yml   # Lit les cibles depuis des fichiers YAML (file_sd)
         refresh_interval: 30s              # Relit les fichiers toutes les 30s (hot-reload des cibles)
+  - job_name: "stack"
+    static_configs:
+      - targets:
+        - "localhost:9090"
+        - "loki:3100"
+        - "alloy:12345"
+        - "grafana:3000"
